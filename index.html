@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>قيد — سجل الصادر والوارد</title>
 <meta name="theme-color" content="#0b2545">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-a6kKotZnmGJT3l06EtpRo/lXvGILA0mZ5ToRzcaiFMo=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://kdklpsfdidvnqojaemvc.supabase.co wss://kdklpsfdidvnqojaemvc.supabase.co; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-l3FEI3yr7Ke0Aqr0k+hTqlrCo6i4ZNynyRUpuBiYu3U=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://kdklpsfdidvnqojaemvc.supabase.co wss://kdklpsfdidvnqojaemvc.supabase.co; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -2204,7 +2204,7 @@ function openForgotDialog(){
   const back = showModal(
     '<div class="modal-head"><h2>نسيت كلمة السر</h2><button class="close" type="button">×</button></div>' +
     '<form id="forgotForm"><div class="modal-body">' +
-      '<p class="hint" style="margin-top:0">اكتب بريدك، والطلب هيوصل لمدير النظام وهو يبعتلك كلمة سر مؤقتة.</p>' +
+      '<p class="hint" style="margin-top:0">اكتب بريدك، ولو البريد مسجل عندنا هيوصلك لينك لإعادة تعيين كلمة السر على نفس البريد.</p>' +
       '<label class="field wide"><span>البريد الإلكتروني <i class="req">*</i></span>' +
         '<input id="forgotEmail" type="email" dir="ltr" autocomplete="username" placeholder="example@domain.com">' +
         '<span class="err" id="forgotErr"></span></label>' +
@@ -2229,7 +2229,7 @@ function openForgotDialog(){
       // the typed address is only an identifier, and no account matching still returns success.
       try{ await sendResetEmail(email); }catch(e){ /* SMTP may not be configured yet: stay neutral */ }
       closeModal();
-      toast('لو البريد ده مسجل عندنا، هتلاقي رسالة بكلمة السر أو هيتواصل معاك المسؤول.', 'ok');
+      toast('لو البريد ده مسجل عندنا، هيوصلك لينك لإعادة تعيين كلمة السر على البريد. بص كمان في السبام.', 'ok');
     }catch(e){
       errEl.textContent = e.message;
       btn.disabled = false; btn.textContent = 'إرسال الطلب';
