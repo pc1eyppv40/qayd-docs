@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل استخدام برنامج قيد — الصادر والوارد</title>
+<style>
+:root{--navy:#0b2545;--navy2:#123a63;--gold:#c9a227;--ink:#16202c;--muted:#5f6f82;--line:#dfe5ec;--bg:#f4f6f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;line-height:1.85;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:26px 18px 22px;margin-bottom:22px}
+header .in{max-width:900px;margin:0 auto;display:flex;gap:14px;align-items:center}
+.logo{width:52px;height:52px;border-radius:13px;background:rgba(201,162,39,.18);border:1px solid rgba(201,162,39,.5);display:grid;place-items:center;color:#e6c65a;flex:none}
+h1{font-size:23px;margin:0;line-height:1.3}
+header p{margin:2px 0 0;font-size:13.5px;color:rgba(255,255,255,.78)}
+h2{font-size:19px;color:var(--navy);margin:30px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--gold)}
+h3{font-size:16px;color:var(--navy2);margin:20px 0 6px}
+p,li{font-size:15.5px}
+ul,ol{padding-inline-start:22px;margin:8px 0}
+li{margin:5px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 2px rgba(11,37,69,.05)}
+.warn{background:#fff8ea;border:1px solid #f0dcae;border-radius:12px;padding:12px 15px;margin:12px 0;color:#6d4c0e}
+.warn b{color:#7a5410}
+.ok{background:#eef8f2;border:1px solid #c8e8d7;border-radius:12px;padding:12px 15px;margin:12px 0;color:#155e3c}
+code,kbd{background:#eef2f7;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;font-size:13.5px;direction:ltr;display:inline-block}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right}
+th{background:#f2f5f9;color:var(--navy)}
+.small{font-size:13.5px;color:var(--muted)}
+ol.steps{counter-reset:s;list-style:none;padding:0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:38px;margin:10px 0}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13.5px;font-weight:700}
+.tag{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+@media print{body{background:#fff}header{background:#fff;color:#000;border-bottom:2px solid #0b2545}.card{box-shadow:none}.logo{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="logo"><svg viewBox="0 0 32 32" width="30" height="30"><path d="M7 3h12l6 6v20H7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M19 3v6h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 15h10M11 20h10M11 25h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+  <div><h1>قيد — دليل الاستخدام</h1><p>سجل المستندات الصادر والوارد — يعمل على ويندوز والموبايل، بدون إنترنت</p></div>
+</div></header>
+
+<div class="wrap">
+
+<div class="ok"><b>الخلاصة في سطرين:</b> البرنامج ملف واحد يفتح في المتصفح، بياناته محفوظة على جهازك، ويمكن رفع نسخة منها إلى Google Drive تلقائيًا. لو عايز تفتحه من رابط على الموبايل، ارفعه على استضافة مجانية (الخطوات في آخر الدليل).</div>
+
+<h2>1. التشغيل على ويندوز</h2>
+<ol class="steps">
+  <li>فك ضغط الملف <code>qayd-docs-v1.zip</code> في مجلد ثابت، مثل <code>D:\qayd</code> (لا تشغّله من داخل ملف الضغط).</li>
+  <li>افتح <code>index.html</code> بدبل كليك. الأفضل استخدام <b>Chrome</b> أو <b>Edge</b>.</li>
+  <li>أول مرة: اكتب رمز دخول المدير (4 أرقام على الأقل) واحفظه في مكان آمن. الرمز يُحفظ مشفّرًا ولا يمكن استخراجه.</li>
+  <li>لعمل اختصار: في Chrome اضغط القائمة ⋮ ← «تثبيت» أو «إنشاء اختصار»، فيظهر البرنامج في قائمة ابدأ.</li>
+</ol>
+<div class="warn"><b>مهم:</b> لو فتحت البرنامج من الملف مباشرة (<code>file://</code>) سيعمل القيد والبحث والتصدير والطباعة، لكن <b>رفع جوجل درايف لا يعمل</b> ولا يمكن «تثبيت» التطبيق على الموبايل. الاتنين يحتاجان رابط <code>https</code> (الاستضافة في القسم 7).</div>
+
+<h2>2. التشغيل على الموبايل (آيفون أو أندرويد)</h2>
+<p>يحتاج رابطًا مفتوحًا على الإنترنت (خطوات الاستضافة المجانية في القسم 7). بعد الحصول على الرابط:</p>
+<ul>
+  <li><b>آيفون (Safari):</b> افتح الرابط ← زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية» ← إضافة. يظهر أيقونة «قيد» ويعمل بدون إنترنت بعد أول فتح.</li>
+  <li><b>أندرويد (Chrome):</b> افتح الرابط ← قائمة ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+</ul>
+<p class="small">ملاحظة: معاينة PDF داخل البرنامج قد لا تظهر على الآيفون؛ استخدم زر «تنزيل الملف» وافتحه في تطبيق الملفات.</p>
+
+<h2>3. الدخول والأدوار</h2>
+<table>
+<tr><th>الدور</th><th>يقدر يعمل إيه</th></tr>
+<tr><td><b>مدير النظام</b></td><td>كل شيء: إنشاء حسابات المستخدمين وتحديد صلاحياتهم، الإدارات، الجهات، أنواع المستندات، الحذف، التصدير، النسخ الاحتياطي والاستعادة، ربط درايف والإعدادات.</td></tr>
+<tr><td><b>مستخدم</b></td><td>يدخل باسم مستخدم ورمز، ويقدر يعمل فقط ما يسمح به مدير النظام: إضافة قيد، تعديل قيوده أو كل القيود، عرض/تنزيل المرفقات، التصدير.</td></tr>
+</table>
+<p>البرنامج يتذكّر آخر دخول على الجهاز. للتبديل اضغط زر <b>«تبديل»</b> أعلى الشاشة.</p>
+
+<h2>4. إدخال قيد جديد</h2>
+<ul>
+  <li>اضغط <b>+ قيد جديد</b> (أو <kbd>Ctrl</kbd>+<kbd>N</kbd>).</li>
+  <li><b>النوع:</b> وارد أو صادر. <b>الإدارة:</b> القسم التابع له القيد.</li>
+  <li><b>رقم القيد:</b> يُقترح تلقائيًا (أكبر رقم + 1 لنفس النوع والسنة) ويمكن تعديله. البرنامج يرفض رقمًا مكررًا في نفس النوع والسنة.</li>
+  <li><b>التاريخ:</b> مضبوط على اليوم، ويمكن تغييره في أي وقت — للإدخال المتأخر أو التصحيح. لو غيّرت سنة التاريخ لقيد قديم، يسألك: تحتفظ بالرقم أم ترقّم تلقائيًا للسنة الجديدة.</li>
+  <li><b>الجهة والموضوع:</b> مطلوبان. <b>رقم المستند الخارجي، نوع المستند، الإجراء المتخذ، الحالة، ملاحظات:</b> اختيارية.</li>
+  <li>الحفظ بـ <b>حفظ</b> أو <kbd>Ctrl</kbd>+<kbd>S</kbd>. الإلغاء بـ <kbd>Esc</kbd>.</li>
+</ul>
+
+<h3>المرفقات</h3>
+<ul>
+  <li>اسحب الملفات على منطقة الرفع أو اضغطها للاختيار. المسموح: <b>PDF، صور JPG/PNG، Word/Excel</b>، بحد 25 م.ب للملف و10 مرفقات للقيد.</li>
+  <li>البرنامج يفحص <b>محتوى الملف</b> لا امتداده فقط، ويرفض ملفات HTML/SVG وغيرها.</li>
+  <li>اسم الملف عند التنزيل يُبنى من القيد: <code>الموضوع - رقم القيد - التاريخ.pdf</code>، والاسم الأصلي يظل ظاهرًا. لو عدّلت الموضوع، يتغير الاسم عند التنزيل تلقائيًا.</li>
+</ul>
+
+<h2>5. البحث والقوائم</h2>
+<ul>
+  <li>بحث فوري أثناء الكتابة في: <b>الموضوع، الجهة، رقم القيد، رقم المستند، الملاحظات، الإجراء، نوع المستند، الإدارة، وأسماء المرفقات</b>، مع تظليل الكلمة المطابقة.</li>
+  <li>فلاتر: من/إلى تاريخ، الإدارة، الجهة، الحالة، نوع المستند.</li>
+  <li>اضغط رأس أي عمود للترتيب تصاعدي/تنازلي. القوائم مقسّمة لصفحات (25/50/100) وتبقى سريعة مع آلاف القيود.</li>
+  <li>اضغط <kbd>/</kbd> للانتقال لمربع البحث فورًا.</li>
+</ul>
+
+<h2>6. التصدير والطباعة والنسخ الاحتياطي</h2>
+<ul>
+  <li><b>تصدير Excel:</b> ملف <code>.xlsx</code> حقيقي، بورقة عربية من اليمين لليسار، بعناوين ملوّنة وفلتر جاهز — يفتح في Excel بدون تحذيرات.</li>
+  <li><b>CSV:</b> للاستيراد في أي برنامج آخر (بترميز UTF-8 يفتح عربي صح).</li>
+  <li><b>طباعة:</b> «طباعة القائمة» تطبع النتائج المفلترة على A4 بترويسة الجهة وتوقيع الاعتماد. ومن شاشة القيد: «طباعة القيد» لصفحة واحدة.</li>
+  <li><b>نسخة احتياطية:</b> ملف JSON واحد فيه كل القيود والمرفقات والإعدادات. <b>استعادة</b> تستبدل البيانات بعد تأكيد، وتتحقق من شكل الملف أولًا.</li>
+</ul>
+<div class="warn"><b>تحذير البيانات:</b> كل شيء محفوظ داخل متصفح هذا الجهاز. مسح بيانات المتصفح أو استخدام «وضع التصفح المتخفي» يعني فقدان البيانات. خُد نسخة احتياطية بانتظام، وهي أيضًا وسيلة نقل البيانات من الويندوز للموبايل.</div>
+
+<h2>7. الاستضافة المجانية (GitHub Pages) — خمس دقايق</h2>
+<ol class="steps">
+  <li>افتح <code>github.com</code> واعمل حسابًا (مجاني) إن لم يكن عندك.</li>
+  <li><b>New repository</b> ← الاسم مثل <code>qayd</code> ← اختار <b>Public</b> ← Create.</li>
+  <li>في الصفحة الجديدة: <b>Add file</b> ← <b>Upload files</b> ← اسحب <b>محتويات</b> مجلد <code>qayd</code> (أي: <code>index.html</code> و<code>manifest.json</code> و<code>sw.js</code> ومجلد <code>icons</code> وهذا الدليل) ← <b>Commit changes</b>.</li>
+  <li><b>Settings</b> ← <b>Pages</b> ← Source: <b>Deploy from a branch</b> ← Branch: <b>main</b> / <b>/(root)</b> ← <b>Save</b>.</li>
+  <li>استنى دقيقة، ثم الرابط يظهر بالشكل: <code>https://USERNAME.github.io/qayd/</code> — افتحه على الويندوز والموبايل.</li>
+</ol>
+<p class="small">بديل: <code>vercel.com/new</code> ← اسحب نفس المجلد ← Deploy ← يعطيك رابطًا فورًا. لا يحتاج أي إعداد سيرفر.</p>
+
+<h2>8. ربط Google Drive (اختياري — لرفع نسخة تلقائيًا)</h2>
+<div class="warn"><b>قبل ما تبدأ:</b> الرفع إلى درايف يعمل فقط من رابط <code>https</code> (يعني بعد الاستضافة في القسم 7)، ويحتاج إنترنت وقت الرفع. من ملف <code>file://</code> جوجل ترفض الطلب لأن أصل الصفحة يكون <code>null</code>.</div>
+<h3>أ) في Google Cloud (مرة واحدة)</h3>
+<ol class="steps">
+  <li>افتح <code>console.cloud.google.com</code> بنفس حساب جوجل ← أعلى الصفحة <b>Select a project</b> ← <b>New project</b> ← اسم مثل <code>qayd</code> ← Create.</li>
+  <li>من القائمة: <b>APIs &amp; Services</b> ← <b>Library</b> ← ابحث <b>Google Drive API</b> ← <b>Enable</b>.</li>
+  <li><b>APIs &amp; Services</b> ← <b>OAuth consent screen</b>: اختار <b>External</b> ← املأ اسم التطبيق (قيد) وبريدك ← Save and continue. في خطوة <b>Scopes</b> اضغط <b>Add or remove scopes</b> وأضف: <code>https://www.googleapis.com/auth/drive.file</code> ← Update ← Save. في <b>Test users</b> اضغط <b>Add users</b> وأضف بريدك أنت.</li>
+  <li><b>APIs &amp; Services</b> ← <b>Credentials</b> ← <b>Create credentials</b> ← <b>OAuth client ID</b> ← Application type: <b>Web application</b>.</li>
+  <li>في <b>Authorized JavaScript origins</b> ضع أصل موقعك <b>بدون أي مسار</b>، مثل <code>https://USERNAME.github.io</code> (مش <code>.../qayd/</code>). لا تحتاج Redirect URI.</li>
+  <li><b>Create</b> ← انسخ <b>Client ID</b> (ينتهي بـ <code>.apps.googleusercontent.com</code>).</li>
+</ol>
+<h3>ب) داخل البرنامج</h3>
+<ol class="steps">
+  <li>ادخل كمدير النظام ← <b>الإعدادات</b> ← <b>الرفع التلقائي إلى Google Drive</b>.</li>
+  <li>الصق <b>Client ID</b> ← اضغط <b>تسجيل الدخول بجوجل</b> ← اختار حسابك ← وافق على الصلاحية.</li>
+  <li>البرنامج ينشئ مجلدًا باسم <b>«صادر ووارد»</b> في درايفك، ويرفع فيه ملف <code>qayd-data.json</code> (يتحدث مع كل حفظ) ونسخة يومية بتاريخها.</li>
+  <li>تقدر توقف الرفع التلقائي وتستخدم زر <b>«ارفع دلوقتي»</b> يدويًا. لو فشل الرفع يظهر شريط أحمر أعلى الشاشة بزر «حاول الآن».</li>
+</ol>
+<p class="small">الصلاحية المطلوبة <code>drive.file</code> تعني أن البرنامج يرى فقط الملفات التي أنشأها هو، ولا يقدر يقرأ بقية درايفك. الـ Client ID عام بطبيعته (مش سر)، ولا يوجد Client Secret داخل البرنامج أصلًا. مدة صلاحية الدخول ساعة تقريبًا، والبرنامج يجددها أو يطلب تسجيل دخول من جديد.</p>
+
+<h2>9. حدود النسخة الأولى (بصراحة)</h2>
+<ul>
+  <li><b>لا مزامنة حية بين الأجهزة.</b> كل جهاز فيه نسخة مستقلة؛ النقل بينها بملف النسخة الاحتياطية أو برفع درايف. لو محتاج فريقين على جهازين يشوفوا نفس القيود لحظيًا، ده يحتاج نسخة بسيرفر وقاعدة بيانات.</li>
+  <li><b>الحسابات والصلاحيات تُنفَّذ داخل البرنامج</b> (client-side). مناسبة لتنظيم فريق موثوق ومنع الأخطاء، وليست حماية ضد شخص يملك الملف أو الجهاز نفسه.</li>
+  <li>لا مسح ضوئي (OCR) ولا بحث داخل نص ملفات PDF — المرفق يُحفظ ويُعرض فقط.</li>
+  <li>لا إشعارات ولا بريد تلقائي عند تأخر إجراء.</li>
+  <li>ربط «مجلد» للحفظ التلقائي يعمل على Chrome/Edge في ويندوز فقط؛ رفع درايف يعمل على أي متصفح حديث من رابط https.</li>
+</ul>
+
+<hr>
+<p class="small">إعداد وتطوير: م/ أحمد بهجت ناجي — برنامج «قيد» نسخة 1.0. البرنامج يعمل بدون إنترنت، وكل بياناتك على جهازك.</p>
+</div>
+</body>
+</html>
