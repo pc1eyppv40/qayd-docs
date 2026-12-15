@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>قيد — سجل الصادر والوارد</title>
 <meta name="theme-color" content="#0b2545">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5KgMtYoxbzW1Zeud0gyIbovObVX0lr5EZXkB7Apki7Q=' https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com; frame-src 'self' blob: https://accounts.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+Av8sJowm6l6DeNp3C2aTO3qxpDXlyzJbiOY8iemo6o=' https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com; frame-src 'self' blob: https://accounts.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'">
 <meta name="description" content="نظام قيد المستندات الصادر والوارد — يعمل بدون إنترنت">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-32.png" sizes="32x32">
@@ -2262,6 +2262,7 @@ function wire(){
     saveSettings();
   };
   $('#deptAddForm').addEventListener('submit', ev => { ev.preventDefault(); addChip('dept', '#deptNew', 'depts'); });
+  $('#btnAddUser').addEventListener('click', () => openUserForm());
   $('#partyAddForm').addEventListener('submit', ev => { ev.preventDefault(); addChip('party', '#partyNew', 'parties'); });
   $('#typeAddForm').addEventListener('submit', ev => { ev.preventDefault(); addChip('type', '#typeNew', 'docTypes'); });
 
