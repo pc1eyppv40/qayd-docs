@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://pc1eyppv40.github.io/qayd-docs/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b2545">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-l3FEI3yr7Ke0Aqr0k+hTqlrCo6i4ZNynyRUpuBiYu3U=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://kdklpsfdidvnqojaemvc.supabase.co wss://kdklpsfdidvnqojaemvc.supabase.co; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TidrgxtrevcCRR5M82QkfacK1DlWe4FcflrkJVM1GUo=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://kdklpsfdidvnqojaemvc.supabase.co wss://kdklpsfdidvnqojaemvc.supabase.co; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -1439,7 +1439,7 @@ async function sendResetLinkFor(email){
   }catch(e){ toast('تعذر قراءة بيانات الحساب: ' + e.message, 'err'); return false; }
   try{
     await sendResetEmail(target);
-    toast('تم إرسال لينك إعادة التعيين على ' + maskEmail(target), 'ok');
+    toast('تم إرسال لينك إعادة التعيين على ' + target, 'ok');
     return true;
   }catch(e){
     toast('تعذر إرسال اللينك: ' + translateMailError(e.message), 'err');
@@ -1460,12 +1460,14 @@ async function markResetHandled(id, email){
   await sb.from('reset_requests').update({handled_at:new Date().toISOString(), handled_by:State.user ? State.user.id : null}).eq('id', id);
   if(email){
     try{
-      const masked = maskEmail(email);
+      // the notification body is «<name> — <full email>» now, so match the full address first
       await sb.from('notifications').update({read_at:new Date().toISOString()})
-        .eq('kind', 'reset').is('read_at', null).ilike('body', '%' + masked + '%');
+        .eq('kind', 'reset').is('read_at', null).ilike('body', '%' + email + '%');
+      // older rows still carry the masked form
+      const masked = maskEmail(email);
       if(masked !== email){
         await sb.from('notifications').update({read_at:new Date().toISOString()})
-          .eq('kind', 'reset').is('read_at', null).ilike('body', '%' + email + '%');
+          .eq('kind', 'reset').is('read_at', null).ilike('body', '%' + masked + '%');
       }
       await refreshBell();
     }catch(e){ /* the request row is what matters; the bell refresh is best effort */ }
@@ -2259,10 +2261,15 @@ async function renderResetRequests(){
   if(!res.rows.length){ box.innerHTML = '<p class="hint">لا توجد طلبات معلّقة.</p>'; return; }
   resetReqEmails.clear();
   res.rows.forEach(r => { if(r.email) resetReqEmails.set(r.id, r.email); });
-  box.innerHTML = '<div class="table-wrap"><table class="grid" style="min-width:620px"><thead><tr>' +
-    '<th>البريد</th><th style="width:150px">وقت الطلب</th><th style="width:300px"></th></tr></thead><tbody>' +
-    res.rows.map(r => '<tr><td data-label="البريد"><span dir="ltr" data-email-cell="' + esc(r.id) + '">' + esc(maskEmail(r.email)) + '</span> ' +
-      '<button class="btn btn-ghost btn-sm" data-reveal="' + esc(r.id) + '" type="button" title="إظهار البريد كامل">إظهار</button></td>' +
+  const nameOf = new Map();
+  try{
+    const {data, error} = await sb.from('profiles').select('email,full_name');
+    if(!error && data) data.forEach(p => { if(p.email) nameOf.set(String(p.email).trim().toLowerCase(), p.full_name || ''); });
+  }catch(e){ /* the name column degrades to a dash; the address is what matters */ }
+  box.innerHTML = '<div class="table-wrap"><table class="grid" style="min-width:760px"><thead><tr>' +
+    '<th style="width:170px">الاسم</th><th>البريد</th><th style="width:150px">وقت الطلب</th><th style="width:300px"></th></tr></thead><tbody>' +
+    res.rows.map(r => '<tr><td data-label="الاسم">' + esc(nameOf.get(String(r.email || '').trim().toLowerCase()) || '—') + '</td>' +
+      '<td data-label="البريد"><span dir="ltr">' + esc(r.email || '') + '</span></td>' +
       '<td data-label="الوقت">' + esc(r.created_at ? new Date(r.created_at).toLocaleString('ar-EG') : '') + '</td>' +
       '<td data-label="" style="white-space:nowrap">' +
         '<button class="btn btn-gold btn-sm" data-reset-one="' + esc(r.id) + '" type="button">كلمة سر مؤقتة</button> ' +
@@ -2275,7 +2282,7 @@ function showTempPasswordModal(u, temp, onDone){
   const back = showModal(
     '<div class="modal-head"><h2>كلمة سر مؤقتة</h2><button class="close" type="button">×</button></div>' +
     '<div class="modal-body">' +
-      '<p class="hint" style="margin-top:0">للحساب «' + esc(u.full_name || '') + '» (' + esc(maskEmail(u.email)) + '). سلّمها له، ويقدر يغيّرها من «حسابي» بعد الدخول.</p>' +
+      '<p class="hint" style="margin-top:0">للحساب «' + esc(u.full_name || '') + '» (' + esc(u.email || '') + '). سلّمها له، ويقدر يغيّرها من «حسابي» بعد الدخول.</p>' +
       '<div style="display:flex;gap:8px;align-items:center">' +
         '<input id="tempPass" readonly value="' + esc(temp) + '" dir="ltr" style="flex:1;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;letter-spacing:1px;text-align:center">' +
         '<button class="btn btn-primary" id="copyTemp" type="button">نسخ</button>' +
@@ -2530,17 +2537,6 @@ function wire(){
     const one = ev.target.closest('[data-reset-one]');
     const done = ev.target.closest('[data-reset-done]');
     const link = ev.target.closest('[data-reset-link]');
-    const reveal = ev.target.closest('[data-reveal]');
-    if(reveal){
-      const id2 = reveal.getAttribute('data-reveal');
-      const cell = rbox.querySelector('[data-email-cell="' + id2 + '"]');
-      const full = resetReqEmails.get(id2);
-      if(cell && full){
-        if(reveal.getAttribute('data-shown') === '1'){ cell.textContent = maskEmail(full); reveal.textContent = 'إظهار'; reveal.setAttribute('data-shown', '0'); }
-        else { cell.textContent = full; reveal.textContent = 'إخفاء'; reveal.setAttribute('data-shown', '1'); }
-      }
-      return;
-    }
     if(one) await handleResetRequest(one.getAttribute('data-reset-one'), resetReqEmails.get(one.getAttribute('data-reset-one')) || '');
     if(link) await sendResetLinkFor(resetReqEmails.get(link.getAttribute('data-reset-link')) || '');
     if(done){
