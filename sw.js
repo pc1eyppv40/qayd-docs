@@ -1,5 +1,5 @@
 /* قيد — service worker: offline-first cache for the app shell */
-const CACHE = 'qayd-v1';
+const CACHE = 'qayd-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -26,6 +26,17 @@ self.addEventListener('fetch', ev => {
   const url = new URL(req.url);
   if(url.origin !== location.origin) return;
 
+  // Navigation requests: network-first so a new build always lands.
+  if(req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')){
+    ev.respondWith(
+      fetch(req).then(res => {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put('./index.html', copy)).catch(() => {});
+        return res;
+      }).catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
   ev.respondWith(
     caches.match(req, {ignoreSearch: true}).then(hit => {
       if(hit) return hit;
